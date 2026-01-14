@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Mojisto Kenya - Premium Clothing Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Original Color Scheme: #D62B2C (Red), #333 (Dark), #fff (White), #f8f9fa (Light Gray) */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Top Bar - Black with Red accents */
+        
+       .top-bar {
+    background: linear-gradient(135deg, #D62B2C 0%, #2E7D32 100%);
+    color: white;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.top-bar-content {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar i {
+    margin-right: 5px;
+}
+     
+.top-bar-social a {
+    color: white;
+    margin-left: 15px;
+    font-size: 16px;
+    transition: opacity 0.3s;
+}
+
+.top-bar-social a:hover {
+    opacity: 0.8;
+}
+
+        
+        /* Navigation - White with Red accents */
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 i {
+            color: #D62B2C;
+        }
+        
+        .logo small {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D62B2C;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .currency-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .currency-display i {
+            color: #D62B2C;
+        }
+        
+        .cart-icon {
+            position: relative;
+            color: #333;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        
+        .cart-icon:hover {
+            color: #D62B2C;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #D62B2C;
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-btn:hover {
+            color: #D62B2C;
+        }
+        
+        /* Hero Section - Red theme */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .btn-primary {
+            background: #D62B2C;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: #b32424;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(214, 43, 44, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #333;
+        }
+        
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+        
+        .feature i {
+            font-size: 20px;
+            color: #D62B2C;
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .category-card h3 {
+            padding: 20px 20px 10px;
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+        
+        .category-card p {
+            padding: 0 20px;
+            color: #D62B2C;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .category-card a {
+            display: block;
+            padding: 15px 20px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .category-card a:hover {
+            background: #D62B2C;
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin: 0 0 10px 0;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .product-price {
+            color: #D62B2C;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-add-cart {
+            flex: 1;
+            padding: 12px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-add-cart:hover {
+            background: #D62B2C;
+            transform: translateY(-2px);
+        }
+        
+        .btn-view {
+            width: 45px;
+            height: 45px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-view:hover {
+            border-color: #D62B2C;
+            background: #D62B2C;
+            color: white;
+        }
+        
+        .text-center {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        /* M-Pesa Banner - Green (Original M-Pesa colors) */
+        .mpesa-banner {
+            background: linear-gradient(135deg, #007C32 0%, #00A94F 100%);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .mpesa-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .mpesa-icon {
+            font-size: 60px;
+        }
+        
+        .mpesa-text {
+            flex: 1;
+        }
+        
+        .mpesa-text h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .mpesa-text p {
+            font-size: 18px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .mpesa-text small {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .mpesa-steps {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step span {
+            display: block;
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #007C32;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin: 0 auto 10px;
+        }
+        
+        .step p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Why Choose Us */
+        .why-us {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .benefit:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit i {
+            font-size: 40px;
+            color: #D62B2C;
+            margin-bottom: 20px;
+        }
+        
+        .benefit h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .benefit p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Footer - Dark theme */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-col h3 i {
+            color: #D62B2C;
+        }
+        
+        .footer-col p {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .footer-col a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-col a:hover {
+            color: #D62B2C;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .footer-social a:hover {
+            background: #D62B2C;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-bottom p {
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            font-size: 24px;
+        }
+        
+        .payment-methods i {
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            color: white;
+        }
+        
+        .payment-methods i:hover {
+            opacity: 1;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-header {
+            padding: 20px;
+            background: #333;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+        }
+        
+        .close-cart:hover {
+            color: #D62B2C;
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .empty-cart i {
+            font-size: 60px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #D62B2C;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3000;
+            box-shadow: 0 5px 15px rgba(214, 43, 44, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .mpesa-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mpesa-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .hero-features {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 100px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .hero-features {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .mpesa-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-card h3 {
+                font-size: 18px;
+            }
+            
+            .benefit {
+                padding: 20px;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .cart-sidebar {
+                width: 100%;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .btn-view {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar - Kenyan Focus -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-phone"></i> Call: 0783 035 335</span>
+                <span><i class="fas fa-truck"></i> Free Delivery in Nairobi</span>
+                <span><i class="fas fa-shield-alt"></i> Secure Payment</span>
+            </div>
+            <div class="top-bar-social">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo">
+                <h1><i class="fas fa-crown"></i>Fashion Mojisto</h1>
+                <small>Kenya's Premium Clothing Store</small>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+                <a href="#categories"><i class="fas fa-th-large"></i> Categories</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+            </div>
+
+            <!-- Cart & User -->
+            <div class="nav-icons">
+                <div class="currency-display">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>KES</span>
+                </div>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Kenyan Theme -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Authentic Kenyan Fashion</h1>
+            <p>Traditional meets modern in our exclusive collection of Kenyan clothing. Quality fabrics, perfect fit, delivered to your doorstep.</p>
+            <div class="hero-buttons">
+                <a href="shop.html" class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                <a href="#categories" class="btn-secondary">Browse Collections</a>
+            </div>
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Pay with M-Pesa</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>Free Nairobi Delivery</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>7-Day Returns</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=300&fit=crop" alt="Dresses">
+                    <h3>Dresses</h3>
+                    <p>From KES 3,500</p>
+                    <a href="shop.html?category=dresses">Shop Now</a>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400&h=300&fit=crop" alt="Tops">
+                    <h3>Tops & Blouses</h3>
+                    <p>From KES 2,500</p>
+                    <a href="shop.html?category=tops">Shop Now</a>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop" alt="Bottoms">
+                    <h3>Bottoms</h3>
+                    <p>From KES 3,000</p>
+                    <a href="shop.html?category=bottoms">Shop Now</a>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=400&h=300&fit=crop" alt="Outerwear">
+                    <h3>Outerwear</h3>
+                    <p>From KES 4,500</p>
+                    <a href="shop.html?category=outerwear">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=400&fit=crop" 
+                         alt="Summer Floral Dress" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Summer Floral Dress</h3>
+                        <p class="product-price">KES 7,500</p>
+                        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Beautiful summer dress perfect for Kenyan weather</p>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCartStatic('1')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn-view" onclick="viewProductStatic('1')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=300&h=400&fit=crop" 
+                         alt="Silk Blouse" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Silk Blouse</h3>
+                        <p class="product-price">KES 6,000</p>
+                        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Elegant silk blouse for formal occasions</p>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCartStatic('2')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn-view" onclick="viewProductStatic('2')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&h=400&fit=crop" 
+                         alt="Designer Jeans" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Designer Jeans</h3>
+                        <p class="product-price">KES 9,000</p>
+                        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Premium quality denim jeans</p>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCartStatic('3')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn-view" onclick="viewProductStatic('3')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=300&h=400&fit=crop" 
+                         alt="Denim Jacket" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Denim Jacket</h3>
+                        <p class="product-price">KES 10,000</p>
+                        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Classic denim jacket for all seasons</p>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCartStatic('4')">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn-view" onclick="viewProductStatic('4')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="shop.html" class="btn-primary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- M-Pesa Payment Banner -->
+    <section class="mpesa-banner">
+        <div class="container">
+            <div class="mpesa-content">
+                <div class="mpesa-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="mpesa-text">
+                    <h3>Pay with M-Pesa</h3>
+                    <p>Secure, instant payments. Just enter your phone number at checkout and confirm on your phone.</p>
+                    <small>Works with Safaricom, Airtel Money, and T-Kash</small>
+                </div>
+                <div class="mpesa-steps">
+                    <div class="step">
+                        <span>1</span>
+                        <p>Enter Phone</p>
+                    </div>
+                    <div class="step">
+                        <span>2</span>
+                        <p>Get Prompt</p>
+                    </div>
+                    <div class="step">
+                        <span>3</span>
+                        <p>Enter PIN</p>
+                    </div>
+                    <div class="step">
+                        <span>4</span>
+                        <p>Confirmed!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Shop With Us?</h2>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <i class="fas fa-truck"></i>
+                    <h3>Nairobi Delivery</h3>
+                    <p>Free delivery within Nairobi. Other counties at reasonable rates.</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Payment</h3>
+                    <p>M-Pesa & card payments are 100% secure and encrypted.</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-headset"></i>
+                    <h3>Kenyan Support</h3>
+                    <p>Call, WhatsApp, or email our Kenyan customer service team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-crown"></i> Fashion Mojisto</h3>
+                    <p>Kenya's premier online clothing store offering quality fashion at affordable prices.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop All</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html">My Cart</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <a href="#">Delivery Policy</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Size Guide</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                    <p><i class="fas fa-phone"></i> 0783 035 335</p>
+                    <p><i class="fas fa-envelope"></i> info@fashionmojisto.co.ke</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: 0783 035 335</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fashion Mojisto Kenya. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fas fa-mobile-alt" title="M-Pesa"></i>
+                    <i class="fab fa-cc-visa" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fab fa-cc-paypal" title="PayPal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> My Cart</h3>
+            <button class="close-cart" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will appear here -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">KES 0</span>
+            </div>
+            <a href="checkout.html" class="btn-primary checkout-btn">Proceed to Checkout</a>
+            <button class="btn-secondary" onclick="closeCart()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Simple cart system that WILL work
+        let cart = [];
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("🇰🇪 Fashion Mojisto Kenya - Website Loaded");
+            
+            // Load cart from localStorage
+            const savedCart = localStorage.getItem('kenyaFashionCart');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                } catch (e) {
+                    console.error("Error parsing cart data:", e);
+                    cart = [];
+                }
+            }
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Setup cart icon click
+            const cartIcon = document.querySelector('.cart-icon');
+            if (cartIcon) {
+                cartIcon.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openCart();
+                });
+            }
+            
+            // Setup mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMenu);
+            }
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    const navLinks = document.getElementById('navLinks');
+                    if (navLinks && navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Add to Cart function
+        function addToCartStatic(productId) {
+            console.log("Adding product", productId, "to cart");
+            
+            // Create product based on ID
+            let product = {
+                id: productId,
+                name: "",
+                price: 0,
+                image: ""
+            };
+            
+            switch(productId) {
+                case '1':
+                    product.name = "Summer Floral Dress";
+                    product.price = 7500;
+                    product.image = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=400&fit=crop";
+                    break;
+                case '2':
+                    product.name = "Silk Blouse";
+                    product.price = 6000;
+                    product.image = "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=300&h=400&fit=crop";
+                    break;
+                case '3':
+                    product.name = "Designer Jeans";
+                    product.price = 9000;
+                    product.image = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&h=400&fit=crop";
+                    break;
+                case '4':
+                    product.name = "Denim Jacket";
+                    product.price = 10000;
+                    product.image = "https://images.unsplash.com/photo-1520975916090-3105956dac38?w=300&h=400&fit=crop";
+                    break;
+                default:
+                    product.name = "Product " + productId;
+                    product.price = 5000;
+                    product.image = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=400&fit=crop";
+            }
+            
+            // Check if already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('kenyaFashionCart', JSON.stringify(cart));
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Update cart sidebar if open
+            updateCartSidebar();
+            
+            // Show notification
+            showNotification(`${product.name} added to cart!`);
+            
+            console.log("Cart updated:", cart);
+        }
+        
+        // View product
+        function viewProductStatic(productId) {
+            const products = {
+                '1': { name: "Summer Floral Dress", price: 7500, description: "Beautiful summer dress perfect for Kenyan weather" },
+                '2': { name: "Silk Blouse", price: 6000, description: "Elegant silk blouse for formal occasions" },
+                '3': { name: "Designer Jeans", price: 9000, description: "Premium quality denim jeans" },
+                '4': { name: "Denim Jacket", price: 10000, description: "Classic denim jacket for all seasons" }
+            };
+            
+            const product = products[productId];
+            if (product) {
+                alert(`Product: ${product.name}\nPrice: KES ${product.price.toLocaleString()}\n\n${product.description}`);
+            }
+        }
+        
+        // Update cart count in header
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Open cart sidebar
+        function openCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar) {
+                sidebar.style.right = '0';
+                updateCartSidebar();
+            }
+        }
+        
+        // Close cart sidebar
+        function closeCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar) {
+                sidebar.style.right = '-400px';
+            }
+        }
+        
+        // Update cart sidebar
+        function updateCartSidebar() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (!cartItemsContainer || !cartTotal) return;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <p>Your cart is empty</p>
+                        <a href="shop.html" class="btn-primary">Start Shopping</a>
+                    </div>
+                `;
+                cartTotal.textContent = 'KES 0';
+                return;
+            }
+            
+            let total = 0;
+            let itemsHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 5px;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0; font-size: 16px; color: #333;">${item.name}</h4>
+                            <p style="margin: 0 0 10px 0; color: #D62B2C; font-weight: bold;">KES ${item.price.toLocaleString()} × ${item.quantity}</p>
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <button onclick="updateQuantity('${item.id}', ${item.quantity - 1})" 
+                                        style="width: 30px; height: 30px; border: 1px solid #ddd; background: white; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333;">
+                                    <i class="fas fa-minus" style="font-size: 12px;"></i>
+                                </button>
+                                <span style="font-weight: 600; min-width: 20px; text-align: center; color: #333;">${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.id}', ${item.quantity + 1})" 
+                                        style="width: 30px; height: 30px; border: 1px solid #ddd; background: white; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333;">
+                                    <i class="fas fa-plus" style="font-size: 12px;"></i>
+                                </button>
+                                <button onclick="removeFromCart('${item.id}')" 
+                                        style="background: #fff5f5; border: 1px solid #ffcccc; color: #ff6b6b; cursor: pointer; margin-left: auto; padding: 5px 10px; border-radius: 4px; display: flex; align-items: center; gap: 5px; font-size: 12px;">
+                                    <i class="fas fa-trash"></i>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = itemsHTML;
+            cartTotal.textContent = `KES ${total.toLocaleString()}`;
+        }
+        
+        // Update quantity in cart sidebar
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                localStorage.setItem('kenyaFashionCart', JSON.stringify(cart));
+                updateCartSidebar();
+                updateCartCount();
+                showNotification(`Updated ${item.name} quantity to ${newQuantity}`);
+            }
+        }
+        
+        // Remove from cart
+        function removeFromCart(productId) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex !== -1) {
+                const itemName = cart[itemIndex].name;
+                cart.splice(itemIndex, 1);
+                localStorage.setItem('kenyaFashionCart', JSON.stringify(cart));
+                updateCartSidebar();
+                updateCartCount();
+                showNotification(`${itemName} removed from cart`);
+            }
+        }
+        
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks) {
+                navLinks.classList.toggle('active');
+            }
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (navLinks && navLinks.classList.contains('active') && 
+                mobileMenuBtn && !mobileMenuBtn.contains(event.target) &&
+                navLinks && !navLinks.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+        
+        // Make functions available globally
+        window.addToCartStatic = addToCartStatic;
+        window.viewProductStatic = viewProductStatic;
+        window.openCart = openCart;
+        window.closeCart = closeCart;
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+        window.toggleMenu = toggleMenu;
+    </script>
+</body>
+</html>

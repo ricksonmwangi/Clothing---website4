@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Firebase</title>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <h1>Firebase Test Page</h1>
+    <div id="status">Testing connection...</div>
+    <div id="products"></div>
+    
+    <script>
+        // ⚠️ PASTE YOUR ACTUAL CONFIG HERE ⚠️
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY_HERE",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        
+        // Initialize
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        
+        // Test connection
+        document.getElementById('status').innerHTML = 'Connecting...';
+        
+        db.collection("products").get()
+            .then((querySnapshot) => {
+                document.getElementById('status').innerHTML = 
+                    `<span style="color: green;">✅ Connected! Found ${querySnapshot.size} products</span>`;
+                
+                let html = '<h2>Products in Database:</h2>';
+                querySnapshot.forEach((doc) => {
+                    const product = doc.data();
+                    html += `
+                        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+                            <h3>${product.name}</h3>
+                            <p><strong>KES ${product.price}</strong> | Stock: ${product.stock}</p>
+                        </div>
+                    `;
+                });
+                document.getElementById('products').innerHTML = html;
+            })
+            .catch((error) => {
+                document.getElementById('status').innerHTML = 
+                    `<span style="color: red;">❌ Error: ${error.message}</span>`;
+                console.error("Error:", error);
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All - Fashion Mojisto Kenya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Shop-specific styles */
+        .shop-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-top: 80px;
+        }
+        
+        .shop-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .shop-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .shop-content {
+            padding: 60px 0;
+        }
+        
+        .shop-layout {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .filters-sidebar {
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-section h3 {
+            margin: 0;
+            color: #333;
+            font-size: 20px;
+        }
+        
+        .clear-filters {
+            background: none;
+            border: none;
+            color: #D62B2C;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .clear-filters:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .filter-group {
+            margin-bottom: 30px;
+        }
+        
+        .filter-group h4 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .price-range {
+            padding: 10px 0;
+        }
+        
+        .price-slider {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #ddd;
+            border-radius: 5px;
+            outline: none;
+            margin: 10px 0;
+        }
+        
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #D62B2C;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .price-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #D62B2C;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #555;
+            transition: color 0.2s;
+            padding: 5px 0;
+        }
+        
+        .category-item:hover {
+            color: #D62B2C;
+        }
+        
+        .category-item input {
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #D62B2C;
+        }
+        
+        .size-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .size-btn.active,
+        .size-btn:hover {
+            border-color: #D62B2C;
+            background: #D62B2C;
+            color: white;
+        }
+        
+        .color-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .color-option:hover,
+        .color-option.active {
+            transform: scale(1.1);
+            border-color: #333;
+        }
+        
+        .apply-filters {
+            width: 100%;
+            padding: 15px;
+            background: #D62B2C;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        .apply-filters:hover {
+            background: #b32424;
+        }
+        
+        .products-main {
+            flex: 1;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .products-header p {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        .sort-options select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            min-width: 200px;
+            font-size: 14px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-price {
+            color: #D62B2C;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-add-cart {
+            flex: 1;
+            padding: 10px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-add-cart:hover {
+            background: #D62B2C;
+            transform: translateY(-2px);
+        }
+        
+        .btn-view {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .btn-view:hover {
+            border-color: #D62B2C;
+            background: #D62B2C;
+            color: white;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .page-btn.active {
+            background: #D62B2C;
+            border-color: #D62B2C;
+            color: white;
+        }
+        
+        .page-btn:hover:not(.active) {
+            border-color: #D62B2C;
+            color: #D62B2C;
+        }
+        
+        .page-btn.next {
+            width: auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .page-btn:disabled:hover {
+            border-color: #ddd;
+            color: inherit;
+        }
+        
+        .mpesa-banner {
+            background: linear-gradient(135deg, #007C32 0%, #00A94F 100%);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .mpesa-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .mpesa-icon {
+            font-size: 60px;
+        }
+        
+        .mpesa-text {
+            flex: 1;
+        }
+        
+        .mpesa-text h3 {
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .mpesa-text p {
+            margin-bottom: 5px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .mpesa-text small {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .mpesa-steps {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step span {
+            display: block;
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #007C32;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin: 0 auto 10px;
+            font-size: 16px;
+        }
+        
+        .step p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .notification.error {
+            background: #ff6b6b;
+        }
+        
+        .notification.warning {
+            background: #feca57;
+            color: #333;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        /* No products found message */
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .no-products i {
+            font-size: 60px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .no-products h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .no-products p {
+            color: #999;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .shop-layout {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .mpesa-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .mpesa-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .shop-header {
+                padding: 60px 20px;
+                margin-top: 70px;
+            }
+            
+            .shop-header h1 {
+                font-size: 36px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .sort-options select {
+                width: 100%;
+            }
+            
+            .mpesa-steps {
+                gap: 15px;
+            }
+            
+            .step span {
+                width: 35px;
+                height: 35px;
+                line-height: 35px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .product-image {
+                height: 250px;
+            }
+            
+            .mpesa-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .btn-view {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-phone"></i> Call: 0783 035 335</span>
+                <span><i class="fas fa-truck"></i> Free Delivery in Nairobi</span>
+                <span><i class="fas fa-shield-alt"></i> Secure Payment</span>
+            </div>
+            <div class="top-bar-social">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-crown"></i> Fashion Mojisto</h1>
+                <small>Kenya's Premium Clothing Store</small>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="shop.html" class="active"><i class="fas fa-store"></i> Shop</a>
+                <a href="#"><i class="fas fa-th-large"></i> Categories</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+            </div>
+
+            <div class="nav-icons">
+                <div class="currency-display">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>KES</span>
+                </div>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <section class="shop-header">
+        <div class="container">
+            <h1>Shop All Products</h1>
+            <p>Browse our entire collection of Kenyan fashion</p>
+        </div>
+    </section>
+
+    <!-- Shop Content -->
+    <section class="shop-content">
+        <div class="container">
+            <div class="shop-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3><i class="fas fa-filter"></i> Filters</h3>
+                        <button class="clear-filters" onclick="clearAllFilters()">Clear All</button>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Price Range (KES)</h4>
+                        <div class="price-range">
+                            <input type="range" min="1000" max="20000" value="20000" class="price-slider" id="priceSlider">
+                            <div class="price-values">
+                                <span>KES 1,000</span>
+                                <span>KES <span id="maxPrice">20,000</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <div class="category-list" id="categoryList">
+                            <label class="category-item">
+                                <input type="checkbox" checked value="all" onchange="filterProducts()">
+                                <span>All Products</span>
+                            </label>
+                            <label class="category-item">
+                                <input type="checkbox" value="dress" onchange="filterProducts()">
+                                <span>Dresses</span>
+                            </label>
+                            <label class="category-item">
+                                <input type="checkbox" value="top" onchange="filterProducts()">
+                                <span>Tops & Blouses</span>
+                            </label>
+                            <label class="category-item">
+                                <input type="checkbox" value="bottom" onchange="filterProducts()">
+                                <span>Bottoms</span>
+                            </label>
+                            <label class="category-item">
+                                <input type="checkbox" value="outerwear" onchange="filterProducts()">
+                                <span>Outerwear</span>
+                            </label>
+                            <label class="category-item">
+                                <input type="checkbox" value="accessory" onchange="filterProducts()">
+                                <span>Accessories</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Size Filter -->
+                    <div class="filter-group">
+                        <h4>Size</h4>
+                        <div class="size-filters" id="sizeFilters">
+                            <button class="size-btn" data-size="XS" onclick="toggleSizeFilter(this)">XS</button>
+                            <button class="size-btn" data-size="S" onclick="toggleSizeFilter(this)">S</button>
+                            <button class="size-btn active" data-size="M" onclick="toggleSizeFilter(this)">M</button>
+                            <button class="size-btn" data-size="L" onclick="toggleSizeFilter(this)">L</button>
+                            <button class="size-btn" data-size="XL" onclick="toggleSizeFilter(this)">XL</button>
+                        </div>
+                    </div>
+
+                    <!-- Color Filter -->
+                    <div class="filter-group">
+                        <h4>Color</h4>
+                        <div class="color-filters">
+                            <div class="color-option" style="background: #ff6b6b;" title="Red" onclick="filterByColor(this, '#ff6b6b')"></div>
+                            <div class="color-option" style="background: #4ecdc4;" title="Blue" onclick="filterByColor(this, '#4ecdc4')"></div>
+                            <div class="color-option" style="background: #45b7d1;" title="Light Blue" onclick="filterByColor(this, '#45b7d1')"></div>
+                            <div class="color-option" style="background: #96ceb4;" title="Green" onclick="filterByColor(this, '#96ceb4')"></div>
+                            <div class="color-option" style="background: #feca57;" title="Yellow" onclick="filterByColor(this, '#feca57')"></div>
+                            <div class="color-option" style="background: #333;" title="Black" onclick="filterByColor(this, '#333')"></div>
+                            <div class="color-option" style="background: #fff; border: 1px solid #ddd;" title="White" onclick="filterByColor(this, '#fff')"></div>
+                            <div class="color-option" style="background: #dda0dd;" title="Purple" onclick="filterByColor(this, '#dda0dd')"></div>
+                        </div>
+                    </div>
+
+                    <button class="apply-filters" onclick="applyFilters()">Apply Filters</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <main class="products-main">
+                    <div class="products-header">
+                        <p>Showing <strong><span id="productCount">12</span></strong> products</p>
+                        <div class="sort-options">
+                            <select id="sortSelect" onchange="sortProducts()">
+                                <option value="popularity">Sort by: Popularity</option>
+                                <option value="price-low">Sort by: Price Low to High</option>
+                                <option value="price-high">Sort by: Price High to Low</option>
+                                <option value="newest">Sort by: Newest</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="shopProductsGrid">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="page-btn active" onclick="changePage(1)">1</button>
+                        <button class="page-btn" onclick="changePage(2)">2</button>
+                        <button class="page-btn" onclick="changePage(3)">3</button>
+                        <span>...</span>
+                        <button class="page-btn" onclick="changePage(10)">10</button>
+                        <button class="page-btn next" onclick="nextPage()">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- M-Pesa Banner -->
+    <section class="mpesa-banner">
+        <div class="container">
+            <div class="mpesa-content">
+                <div class="mpesa-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="mpesa-text">
+                    <h3>Pay with M-Pesa</h3>
+                    <p>Secure, instant payments. Just enter your phone number at checkout and confirm on your phone.</p>
+                    <small>Works with Safaricom, Airtel Money, and T-Kash</small>
+                </div>
+                <div class="mpesa-steps">
+                    <div class="step">
+                        <span>1</span>
+                        <p>Enter Phone</p>
+                    </div>
+                    <div class="step">
+                        <span>2</span>
+                        <p>Get Prompt</p>
+                    </div>
+                    <div class="step">
+                        <span>3</span>
+                        <p>Enter PIN</p>
+                    </div>
+                    <div class="step">
+                        <span>4</span>
+                        <p>Confirmed!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-crown"></i> Fashion Mojisto</h3>
+                    <p>Kenya's premier online clothing store offering quality fashion at affordable prices.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop All</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html">My Cart</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <a href="#">Delivery Policy</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Size Guide</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                    <p><i class="fas fa-phone"></i> 0783 035 335</p>
+                    <p><i class="fas fa-envelope"></i> info@fashionmojisto.co.ke</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: 0783 035 335</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fashion Mojisto Kenya. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fas fa-mobile-alt" title="M-Pesa"></i>
+                    <i class="fab fa-cc-visa" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fab fa-cc-paypal" title="PayPal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // Products data
+        const products = [
+            { id: 1, name: "Summer Floral Dress", price: 7500, category: "dress", size: ["S", "M", "L"], color: "#ff6b6b", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=400&fit=crop", badge: "New", popularity: 95 },
+            { id: 2, name: "Silk Blouse", price: 6000, category: "top", size: ["XS", "S", "M"], color: "#4ecdc4", image: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=300&h=400&fit=crop", popularity: 88 },
+            { id: 3, name: "Designer Jeans", price: 9000, category: "bottom", size: ["M", "L", "XL"], color: "#45b7d1", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&h=400&fit=crop", badge: "Sale", popularity: 92 },
+            { id: 4, name: "Denim Jacket", price: 10000, category: "outerwear", size: ["S", "M", "L"], color: "#45b7d1", image: "https://images.unsplash.com/photo-1520975916090-3105956dac38?w=300&h=400&fit=crop", popularity: 85 },
+            { id: 5, name: "African Print Dress", price: 8500, category: "dress", size: ["M", "L", "XL"], color: "#feca57", image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=300&h=400&fit=crop", popularity: 90 },
+            { id: 6, name: "Office Suit", price: 12000, category: "outerwear", size: ["S", "M"], color: "#333", image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&h=400&fit=crop", popularity: 82 },
+            { id: 7, name: "Midi Skirt", price: 5500, category: "bottom", size: ["XS", "S", "M", "L"], color: "#dda0dd", image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=300&h=400&fit=crop", badge: "Bestseller", popularity: 96 },
+            { id: 8, name: "Graphic T-Shirt", price: 2500, category: "top", size: ["S", "M", "L", "XL"], color: "#fff", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300&h=400&fit=crop", popularity: 89 },
+            { id: 9, name: "Winter Sweater", price: 6500, category: "outerwear", size: ["M", "L", "XL"], color: "#96ceb4", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&h=400&fit=crop", popularity: 87 },
+            { id: 10, name: "Casual Jumpsuit", price: 7800, category: "dress", size: ["S", "M"], color: "#4ecdc4", image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=300&h=400&fit=crop", popularity: 84 },
+            { id: 11, name: "Sustainable Dress", price: 9500, category: "dress", size: ["XS", "S", "M"], color: "#96ceb4", image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=300&h=400&fit=crop", badge: "Eco", popularity: 91 },
+            { id: 12, name: "Evening Gown", price: 15000, category: "dress", size: ["S", "M", "L"], color: "#dda0dd", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop", popularity: 93 }
+        ];
+
+        // Cart system
+        let cart = JSON.parse(localStorage.getItem('kenyaFashionCart')) || [];
+        let filteredProducts = [...products];
+        let currentPage = 1;
+        const productsPerPage = 8; // Changed from 12 to 8 for better pagination
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartCount();
+            updatePagination();
+            
+            // Price slider
+            const priceSlider = document.getElementById('priceSlider');
+            const maxPrice = document.getElementById('maxPrice');
+            
+            if (priceSlider && maxPrice) {
+                priceSlider.addEventListener('input', function() {
+                    maxPrice.textContent = parseInt(this.value).toLocaleString();
+                });
+            }
+        });
+
+        // Render products
+        function renderProducts() {
+            const productsGrid = document.getElementById('shopProductsGrid');
+            const productCount = document.getElementById('productCount');
+            
+            // Calculate start and end indices for pagination
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const currentProducts = filteredProducts.slice(startIndex, endIndex);
+            
+            productCount.textContent = filteredProducts.length;
+            
+            // If no products found
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-search"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters or search criteria</p>
+                        <button class="apply-filters" onclick="clearAllFilters()" style="width: auto; padding: 10px 30px;">
+                            Clear All Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let productsHTML = '';
+            
+            currentProducts.forEach(product => {
+                const badgeStyle = product.badge === 'Sale' ? 'style="background: #ff6b6b;"' : 
+                                 product.badge === 'Eco' ? 'style="background: #2E7D32;"' : '';
+                
+                productsHTML += `
+                    <div class="product-card">
+                        ${product.badge ? `<div class="product-badge" ${badgeStyle}>${product.badge}</div>` : ''}
+                        <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-price">KES ${product.price.toLocaleString()}</p>
+                            <div class="product-actions">
+                                <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button class="btn-view" onclick="viewProduct(${product.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            productsGrid.innerHTML = productsHTML;
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                showNotification("Product not found!", "error");
+                return;
+            }
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showNotification(`Increased quantity of ${product.name} to ${existingItem.quantity}`, "warning");
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image
+                });
+                showNotification(`${product.name} added to cart!`);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('kenyaFashionCart', JSON.stringify(cart));
+            
+            // Update cart count
+            updateCartCount();
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = "success") {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // View product details
+        function viewProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                showNotification("Product not found!", "error");
+                return;
+            }
+            
+            // In a real application, this would navigate to a product details page
+            showNotification(`Viewing ${product.name}. Price: KES ${product.price.toLocaleString()}`, "warning");
+            
+            // Optional: Open a modal with product details
+            // showProductModal(product);
+        }
+
+        // Filter products
+        function filterProducts() {
+            const categoryCheckboxes = document.querySelectorAll('#categoryList input[type="checkbox"]:checked');
+            const selectedCategories = Array.from(categoryCheckboxes).map(cb => cb.value);
+            
+            const maxPrice = parseInt(document.getElementById('priceSlider').value);
+            const selectedSizes = Array.from(document.querySelectorAll('.size-btn.active')).map(btn => btn.dataset.size);
+            const selectedColorElement = document.querySelector('.color-option.active');
+            const selectedColor = selectedColorElement ? selectedColorElement.style.backgroundColor : null;
+            
+            filteredProducts = products.filter(product => {
+                // Price filter
+                if (product.price > maxPrice) return false;
+                
+                // Category filter
+                if (!selectedCategories.includes('all') && !selectedCategories.includes(product.category)) {
+                    return false;
+                }
+                
+                // Size filter
+                if (selectedSizes.length > 0) {
+                    const hasSize = selectedSizes.some(size => product.size.includes(size));
+                    if (!hasSize) return false;
+                }
+                
+                // Color filter
+                if (selectedColor) {
+                    // Normalize color for comparison
+                    const normalizedSelected = selectedColor.toLowerCase().replace(/\s/g, '');
+                    const normalizedProduct = product.color.toLowerCase().replace(/\s/g, '');
+                    if (normalizedProduct !== normalizedSelected) return false;
+                }
+                
+                return true;
+            });
+            
+            currentPage = 1; // Reset to first page when filtering
+            renderProducts();
+            updatePagination();
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            // Reset price slider
+            document.getElementById('priceSlider').value = 20000;
+            document.getElementById('maxPrice').textContent = '20,000';
+            
+            // Reset category checkboxes
+            document.querySelectorAll('#categoryList input[type="checkbox"]').forEach(cb => {
+                cb.checked = cb.value === 'all';
+            });
+            
+            // Reset size buttons
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.size === 'M') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Reset color selection
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Reset products
+            filteredProducts = [...products];
+            currentPage = 1;
+            renderProducts();
+            updatePagination();
+            
+            showNotification("All filters cleared!", "warning");
+        }
+
+        // Toggle size filter
+        function toggleSizeFilter(button) {
+            button.classList.toggle('active');
+            // Don't filter immediately, wait for apply button
+        }
+
+        // Filter by color
+        function filterByColor(element, color) {
+            // Remove active class from all colors
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Toggle active class
+            element.classList.toggle('active');
+            // Don't filter immediately, wait for apply button
+        }
+
+        // Apply filters
+        function applyFilters() {
+            filterProducts();
+            showNotification("Filters applied successfully!");
+        }
+
+        // Sort products
+        function sortProducts() {
+            const sortValue = document.getElementById('sortSelect').value;
+            
+            switch(sortValue) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    filteredProducts.sort((a, b) => b.id - a.id);
+                    break;
+                case 'popularity':
+                default:
+                    filteredProducts.sort((a, b) => b.popularity - a.popularity);
+                    break;
+            }
+            
+            currentPage = 1; // Reset to first page when sorting
+            renderProducts();
+            updatePagination();
+        }
+
+        // Update pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            const paginationContainer = document.querySelector('.pagination');
+            
+            // Hide pagination if only one page
+            if (totalPages <= 1) {
+                paginationContainer.style.display = 'none';
+                return;
+            }
+            
+            paginationContainer.style.display = 'flex';
+            
+            // Update page buttons (simplified version)
+            const pageButtons = paginationContainer.querySelectorAll('.page-btn');
+            pageButtons.forEach(btn => {
+                if (btn.textContent.includes('Next')) {
+                    btn.disabled = currentPage >= totalPages;
+                } else if (!isNaN(parseInt(btn.textContent))) {
+                    const pageNum = parseInt(btn.textContent);
+                    btn.classList.toggle('active', pageNum === currentPage);
+                    btn.disabled = pageNum > totalPages;
+                }
+            });
+        }
+
+        // Change page
+        function changePage(pageNumber) {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            if (pageNumber < 1 || pageNumber > totalPages) return;
+            
+            currentPage = pageNumber;
+            renderProducts();
+            updatePagination();
+            
+            // Scroll to top of products
+            document.querySelector('.products-grid').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Next page
+        function nextPage() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            if (currentPage < totalPages) {
+                changePage(currentPage + 1);
+            }
+        }
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks) {
+                navLinks.classList.toggle('show');
+            }
+        }
+
+        // Add keyboard support for filters
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                clearAllFilters();
+            }
+        });
+    </script>
+</body>
+</html>

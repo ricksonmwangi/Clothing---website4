@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Mama Fashions Kenya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .about-page {
+            padding-top: 100px;
+        }
+        
+        .about-hero {
+            background: linear-gradient(135deg, #D62B2C 0%, #2E7D32 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .about-hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .about-section {
+            padding: 80px 0;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .mission-card, .vision-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .mission-card i, .vision-card i {
+            font-size: 48px;
+            color: #D62B2C;
+            margin-bottom: 25px;
+        }
+        
+        .mission-card h3, .vision-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .value-card i {
+            font-size: 40px;
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        
+        .value-card h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .team-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .team-member-info {
+            padding: 25px;
+        }
+        
+        .team-member-info h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .team-member-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .stat-item h3 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .stat-item p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image, .about-text {
+                width: 100%;
+            }
+            
+            .about-hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-phone"></i> Call: 0783 035 335</span>
+                <span><i class="fas fa-truck"></i> Free Delivery in Nairobi</span>
+                <span><i class="fas fa-shield-alt"></i> Secure Payment</span>
+            </div>
+            <div class="top-bar-social">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-crown"></i> Fashion Mojisto</h1>
+                <small>Kenya's Premium Clothing Store</small>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+                <a href="#"><i class="fas fa-th-large"></i> Categories</a>
+                <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+            </div>
+
+            <div class="nav-icons">
+                <div class="currency-display">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>KES</span>
+                </div>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="about-container">
+            <h1>Our Story</h1>
+            <p>Bringing authentic Kenyan fashion to your doorstep since 2025. Quality, style, and convenience combined.</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=500&fit=crop" alt="Mama Fashions Store">
+                </div>
+                <div class="about-text">
+                    <h2>Welcome to Fashion Mojisto</h2>
+                    <p>Founded in Nairobi in 2025, Fashion Mojisto began as a small online boutique with a big dream: to make authentic Kenyan fashion accessible to everyone. What started as a passion project has grown into one of Kenya's reputable online clothing stores.</p>
+                    <p>We believe that fashion should be both beautiful and comfortable. Our collections blend traditional Kenyan styles with modern designs, creating unique pieces that celebrate our culture while embracing contemporary trends.</p>
+                    <p>Every garment in our collection is carefully selected for quality, comfort, and style. We work with local artisans and manufacturers to support Kenyan talent and ensure our customers receive the best products.</p>
+                </div>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="mission-vision">
+                <div class="mission-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide affordable, high-quality Kenyan fashion that empowers individuals to express their unique style while supporting local artisans and sustainable practices.</p>
+                </div>
+                
+                <div class="vision-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To become East Africa's leading online fashion destination, known for quality, authenticity, and exceptional customer service.</p>
+                </div>
+            </div>
+
+            <!-- Our Values -->
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 36px; color: #333; margin-bottom: 15px;">Our Values</h2>
+                <p style="font-size: 18px; color: #666; max-width: 800px; margin: 0 auto;">These principles guide everything we do at Fashion mojisto</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-star"></i>
+                    <h4>Quality First</h4>
+                    <p>We never compromise on quality. Every product undergoes rigorous quality checks before reaching our customers.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Customer Focus</h4>
+                    <p>Your satisfaction is our priority. We listen to feedback and continuously improve our services.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Sustainability</h4>
+                    <p>We're committed to eco-friendly practices and supporting sustainable fashion initiatives in Kenya.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Community</h4>
+                    <p>We support local artisans and contribute to community development projects across Kenya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="about-container">
+            <h2 style="font-size: 36px; margin-bottom: 60px;">By The Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Products Available</p>
+                </div>
+                <div class="stat-item">
+                    <h3>47</h3>
+                    <p>Counties Served</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Customer Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="about-container">
+            <h2 style="font-size: 36px; color: #333; margin-bottom: 15px;">Meet Our Team</h2>
+            <p style="font-size: 18px; color: #666; max-width: 800px; margin: 0 auto 50px;">Passionate individuals dedicated to bringing you the best of Kenyan fashion</p>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=300&fit=crop" alt="Sarah Mwangi">
+                    <div class="team-member-info">
+                        <h4>Noel</h4>
+                        <p>Founder & CEO</p>
+                        <p style="font-size: 14px;">10+ years in fashion industry</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" alt="David Ochieng">
+                    <div class="team-member-info">
+                        <h4>David Ochieng</h4>
+                        <p>Head of Operations</p>
+                        <p style="font-size: 14px;">Logistics & Supply Chain Expert</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=300&fit=crop" alt="Grace Akinyi">
+                    <div class="team-member-info">
+                        <h4>Grace Akinyi</h4>
+                        <p>Head Designer</p>
+                        <p style="font-size: 14px;">Specializes in African prints</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005-128?w=400&h=300&fit=crop" alt="Michael Kamau">
+                    <div class="team-member-info">
+                        <h4>Michael Kamau</h4>
+                        <p>Customer Support Lead</p>
+                        <p style="font-size: 14px;">Always ready to help</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-crown"></i> Fashion Mojisto</h3>
+                    <p>Kenya's premier online clothing store offering quality fashion at affordable prices.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop All</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="cart.html">My Cart</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <a href="#">Delivery Policy</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Size Guide</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                    <p><i class="fas fa-phone"></i> 0783 035 335</p>
+                    <p><i class="fas fa-envelope"></i> info@fashionmojisto.co.ke</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: 0783 035 335</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fashion Mojisto Kenya. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fas fa-mobile-alt" title="M-Pesa"></i>
+                    <i class="fab fa-cc-visa" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fab fa-cc-paypal" title="PayPal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize cart count
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = JSON.parse(localStorage.getItem('kenyaFashionCart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        });
+    </script>
+</body>
+</html>
